@@ -1,0 +1,256 @@
+<html>
+<body>
+<!--StartFragment--><div class="markdown-heading" dir="auto" style="box-sizing: border-box; margin-top: 0px !important; position: relative; color: rgb(240, 246, 252); font-family: &quot;Mona Sans VF&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans Backtick Fix&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(13, 17, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><h1 tabindex="-1" class="heading-element" dir="auto" style="box-sizing: border-box; margin-top: 0px !important; margin-right: 0px; margin-bottom: 16px; margin-left: 0px; font-size: 2em; font-weight: 600; line-height: 1.25; border-bottom: 0.754717px solid rgba(61, 68, 77, 0.7); padding-bottom: 0.3em;">AI Student Support Assistant</h1><a id="user-content-ai-student-support-assistant" class="anchor" aria-label="Permalink: AI Student Support Assistant" href="#ai-student-support-assistant" style="box-sizing: border-box; background-color: rgba(0, 0, 0, 0); color: rgb(68, 147, 248); text-decoration: none; float: left; padding-right: 4px; margin: auto; line-height: 1; text-underline-offset: 0.2rem; border-radius: 6px; opacity: 0; justify-content: center; align-items: center; width: 28px; height: 28px; display: flex; position: absolute; top: 25.1769px; left: -28px; transform: translateY(calc(-50% - 0.3rem));"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div><p dir="auto" style="box-sizing: border-box; margin: 0px 0px 16px; color: rgb(240, 246, 252); font-family: &quot;Mona Sans VF&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans Backtick Fix&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(13, 17, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">A local, privacy-friendly AI assistant for college students, built with <strong style="box-sizing: border-box; font-weight: 600;">LangGraph</strong>, <strong style="box-sizing: border-box; font-weight: 600;">LangChain (RAG)</strong>, <strong style="box-sizing: border-box; font-weight: 600;">Gemma via Ollama</strong>, <strong style="box-sizing: border-box; font-weight: 600;">ChromaDB</strong>, <strong style="box-sizing: border-box; font-weight: 600;">SQLite</strong>, and <strong style="box-sizing: border-box; font-weight: 600;">FastAPI</strong>. No paid APIs, no cloud LLMs, no API keys required.</p><hr style="box-sizing: border-box; height: 0.25em; overflow: hidden; border: 0px; background: 0px 0px rgb(61, 68, 77); margin: 24px 0px; padding: 0px; font-family: &quot;Mona Sans VF&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans Backtick Fix&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><div class="markdown-heading" dir="auto" style="box-sizing: border-box; position: relative; color: rgb(240, 246, 252); font-family: &quot;Mona Sans VF&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans Backtick Fix&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(13, 17, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><h2 tabindex="-1" class="heading-element" dir="auto" style="box-sizing: border-box; margin: 24px 0px 16px; font-size: 1.5em; font-weight: 600; line-height: 1.25; border-bottom: 0.754717px solid rgba(61, 68, 77, 0.7); padding-bottom: 0.3em;">✨ Features</h2><a id="user-content--features" class="anchor" aria-label="Permalink: ✨ Features" href="#-features" style="box-sizing: border-box; background-color: rgba(0, 0, 0, 0); color: rgb(68, 147, 248); text-decoration: none; float: left; padding-right: 4px; margin: auto; line-height: 1; text-underline-offset: 0.2rem; border-radius: 6px; opacity: 0; justify-content: center; align-items: center; width: 28px; height: 28px; display: flex; position: absolute; top: 18.9623px; left: -28px; transform: translateY(calc(-50% - 0.3rem));"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div><ul dir="auto" style="box-sizing: border-box; margin-top: 0px; margin-bottom: 16px; padding-left: 2em; color: rgb(240, 246, 252); font-family: &quot;Mona Sans VF&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans Backtick Fix&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(13, 17, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><li style="box-sizing: border-box;"><strong style="box-sizing: border-box; font-weight: 600;">RAG pipeline</strong> over college documents (syllabus, regulations, exam rules, calendar, FAQs) with source + page citation.</li><li style="box-sizing: border-box; margin-top: 0.25em;"><strong style="box-sizing: border-box; font-weight: 600;">LangGraph agent</strong> that routes each question to RAG, a SQLite tool, memory, or a direct response.</li><li style="box-sizing: border-box; margin-top: 0.25em;"><strong style="box-sizing: border-box; font-weight: 600;">5 real tools</strong>: <code style="box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace; font-size: 13.6px; tab-size: 4; white-space: break-spaces; background-color: rgba(101, 108, 118, 0.2); border-radius: 6px; margin: 0px; padding: 0.2em 0.4em;">search_notice</code>, <code style="box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace; font-size: 13.6px; tab-size: 4; white-space: break-spaces; background-color: rgba(101, 108, 118, 0.2); border-radius: 6px; margin: 0px; padding: 0.2em 0.4em;">get_exam_schedule</code>, <code style="box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace; font-size: 13.6px; tab-size: 4; white-space: break-spaces; background-color: rgba(101, 108, 118, 0.2); border-radius: 6px; margin: 0px; padding: 0.2em 0.4em;">get_syllabus</code>, <code style="box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace; font-size: 13.6px; tab-size: 4; white-space: break-spaces; background-color: rgba(101, 108, 118, 0.2); border-radius: 6px; margin: 0px; padding: 0.2em 0.4em;">get_department_information</code>, <code style="box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace; font-size: 13.6px; tab-size: 4; white-space: break-spaces; background-color: rgba(101, 108, 118, 0.2); border-radius: 6px; margin: 0px; padding: 0.2em 0.4em;">get_academic_calendar</code>.</li><li style="box-sizing: border-box; margin-top: 0.25em;"><strong style="box-sizing: border-box; font-weight: 600;">Conversational memory</strong>: remembers student name, department, year, semester across turns, persisted in SQLite.</li><li style="box-sizing: border-box; margin-top: 0.25em;"><strong style="box-sizing: border-box; font-weight: 600;">Hallucination control</strong>: if the answer isn't in the knowledge base, the assistant says so explicitly.</li><li style="box-sizing: border-box; margin-top: 0.25em;"><strong style="box-sizing: border-box; font-weight: 600;">FastAPI REST backend</strong> + a responsive HTML/CSS/JS chat frontend.</li></ul><hr style="box-sizing: border-box; height: 0.25em; overflow: hidden; border: 0px; background: 0px 0px rgb(61, 68, 77); margin: 24px 0px; padding: 0px; font-family: &quot;Mona Sans VF&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans Backtick Fix&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><div class="markdown-heading" dir="auto" style="box-sizing: border-box; position: relative; color: rgb(240, 246, 252); font-family: &quot;Mona Sans VF&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans Backtick Fix&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(13, 17, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><h2 tabindex="-1" class="heading-element" dir="auto" style="box-sizing: border-box; margin: 24px 0px 16px; font-size: 1.5em; font-weight: 600; line-height: 1.25; border-bottom: 0.754717px solid rgba(61, 68, 77, 0.7); padding-bottom: 0.3em;">🏗 System Architecture</h2><a id="user-content--system-architecture" class="anchor" aria-label="Permalink: 🏗 System Architecture" href="#-system-architecture" style="box-sizing: border-box; background-color: rgba(0, 0, 0, 0); color: rgb(68, 147, 248); text-decoration: none; float: left; padding-right: 4px; margin: auto; line-height: 1; text-underline-offset: 0.2rem; border-radius: 6px; opacity: 0; justify-content: center; align-items: center; width: 28px; height: 28px; display: flex; position: absolute; top: 18.9623px; left: -28px; transform: translateY(calc(-50% - 0.3rem));"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div><div class="snippet-clipboard-content notranslate position-relative overflow-auto" style="box-sizing: border-box; position: relative !important; overflow: auto !important; margin-bottom: 16px; background-color: rgb(21, 27, 35); justify-content: space-between; display: flex; color: rgb(240, 246, 252); font-family: &quot;Mona Sans VF&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans Backtick Fix&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><pre class="notranslate" style="box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace; font-size: 13.6px; margin-top: 0px; margin-bottom: 0px; tab-size: 4; overflow-wrap: normal; padding: 16px; color: rgb(240, 246, 252); background-color: rgb(21, 27, 35); border-radius: 6px; line-height: 1.45; overflow: auto;"><code style="box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace; font-size: 13.6px; tab-size: 4; white-space: pre; background: 0px 0px rgba(0, 0, 0, 0); border-radius: 6px; margin: 0px; padding: 0px; word-break: normal; border: 0px; line-height: inherit; overflow-wrap: normal; display: inline; overflow: visible;">                         ┌─────────────────────────┐
+                         │   Frontend (HTML/JS)     │
+                         └────────────┬─────────────┘
+                                      │ REST (JSON)
+                         ┌────────────▼─────────────┐
+                         │   FastAPI (api/routes.py) │
+                         └────────────┬─────────────┘
+                                      │
+                         ┌────────────▼─────────────┐
+                         │   LangGraph Agent Graph   │
+                         │  (agent/graph.py)         │
+                         │                            │
+                         │  load_context              │
+                         │      │                      │
+                         │  classify_intent            │
+                         │   ├─ rag ──► retrieve_rag ──┼──► ChromaDB (rag/)
+                         │   ├─ tool ─► tool_agent ─────┼──► SQLite tools (agent/tools.py)
+                         │   ├─ memory ► update_memory ─┼──► students table
+                         │   └─ direct ► generate_answer│
+                         │                            │
+                         │  generate_answer ──────────┼──► Gemma (Ollama)
+                         └────────────┬─────────────┘
+                                      │
+                         ┌────────────▼─────────────┐
+                         │   SQLite (database/)      │
+                         │   students, chat_*, notices,
+                         │   exam_schedule, subjects,
+                         │   departments, academic_calendar
+                         └───────────────────────────┘
+</code></pre><div class="zeroclipboard-container" style="box-sizing: border-box; animation: auto ease 0s 1 normal none running none; display: block;"><clipboard-copy aria-label="Copy code to clipboard" class="ClipboardButton btn btn-invisible js-clipboard-copy m-2 p-0 d-flex flex-justify-center flex-items-center" data-copy-feedback="Copied!" data-tooltip-direction="w" value="                         ┌─────────────────────────┐
+                         │   Frontend (HTML/JS)     │
+                         └────────────┬─────────────┘
+                                      │ REST (JSON)
+                         ┌────────────▼─────────────┐
+                         │   FastAPI (api/routes.py) │
+                         └────────────┬─────────────┘
+                                      │
+                         ┌────────────▼─────────────┐
+                         │   LangGraph Agent Graph   │
+                         │  (agent/graph.py)         │
+                         │                            │
+                         │  load_context              │
+                         │      │                      │
+                         │  classify_intent            │
+                         │   ├─ rag ──► retrieve_rag ──┼──► ChromaDB (rag/)
+                         │   ├─ tool ─► tool_agent ─────┼──► SQLite tools (agent/tools.py)
+                         │   ├─ memory ► update_memory ─┼──► students table
+                         │   └─ direct ► generate_answer│
+                         │                            │
+                         │  generate_answer ──────────┼──► Gemma (Ollama)
+                         └────────────┬─────────────┘
+                                      │
+                         ┌────────────▼─────────────┐
+                         │   SQLite (database/)      │
+                         │   students, chat_*, notices,
+                         │   exam_schedule, subjects,
+                         │   departments, academic_calendar
+                         └───────────────────────────┘" tabindex="0" role="button" style="box-sizing: border-box; padding: 0px !important; font-size: 14px; font-weight: 500; white-space: nowrap; vertical-align: middle; cursor: pointer; user-select: none; appearance: none; border: 0px; border-radius: 6px; line-height: 20px; display: flex !important; position: relative; color: rgb(68, 147, 248); background-color: rgba(0, 0, 0, 0); box-shadow: none; transition: color 80ms cubic-bezier(0.33, 1, 0.68, 1), background-color 80ms cubic-bezier(0.33, 1, 0.68, 1), box-shadow 80ms cubic-bezier(0.33, 1, 0.68, 1), border-color 80ms cubic-bezier(0.33, 1, 0.68, 1); justify-content: center !important; align-items: center !important; margin: 8px !important; width: 28px; height: 28px;"><svg aria-hidden="true" data-component="Octicon" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-copy js-clipboard-copy-icon"></svg></clipboard-copy></div></div><hr style="box-sizing: border-box; height: 0.25em; overflow: hidden; border: 0px; background: 0px 0px rgb(61, 68, 77); margin: 24px 0px; padding: 0px; font-family: &quot;Mona Sans VF&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans Backtick Fix&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><div class="markdown-heading" dir="auto" style="box-sizing: border-box; position: relative; color: rgb(240, 246, 252); font-family: &quot;Mona Sans VF&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans Backtick Fix&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(13, 17, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><h2 tabindex="-1" class="heading-element" dir="auto" style="box-sizing: border-box; margin: 24px 0px 16px; font-size: 1.5em; font-weight: 600; line-height: 1.25; border-bottom: 0.754717px solid rgba(61, 68, 77, 0.7); padding-bottom: 0.3em;">📦 Module Descriptions</h2><a id="user-content--module-descriptions" class="anchor" aria-label="Permalink: 📦 Module Descriptions" href="#-module-descriptions" style="box-sizing: border-box; background-color: rgba(0, 0, 0, 0); color: rgb(68, 147, 248); text-decoration: none; float: left; padding-right: 4px; margin: auto; line-height: 1; text-underline-offset: 0.2rem; border-radius: 6px; opacity: 0; justify-content: center; align-items: center; width: 28px; height: 28px; display: flex; position: absolute; top: 18.9623px; left: -28px; transform: translateY(calc(-50% - 0.3rem));"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div><markdown-accessiblity-table data-catalyst="" style="box-sizing: border-box; display: block; color: rgb(240, 246, 252); font-family: &quot;Mona Sans VF&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans Backtick Fix&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(13, 17, 23); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+Module | Purpose
+-- | --
+agent/state.py | Shared AgentState TypedDict passed between graph nodes
+agent/tools.py | LangChain @tool functions querying SQLite
+agent/prompts.py | Router / answer / direct-response prompt templates
+agent/graph.py | The LangGraph StateGraph definition and node logic
+llm/gemma.py | Local Gemma LLM via langchain_ollama.ChatOllama
+rag/loader.py | Extracts (source, page, text) segments from .txt/.pdf
+rag/embeddings.py | HuggingFace Sentence-Transformers embedding model
+rag/ingest.py | Chunks + embeds + stores documents in ChromaDB
+rag/retriever.py | Semantic similarity search over ChromaDB
+database/models.py | SQLAlchemy ORM models (8 tables)
+database/database.py | Engine/session setup
+database/seed.py | Demo data seeding
+memory/memory.py | Profile extraction + persistent chat history + LangGraph checkpointer
+api/routes.py | FastAPI REST endpoints
+api/schemas.py | Pydantic request/response models
+frontend/ | Chat UI (HTML/CSS/JS)
+
+</markdown-accessiblity-table><!--EndFragment-->
+</body>
+</html>AI Student Support Assistant
+A local, privacy-friendly AI assistant for college students, built with LangGraph, LangChain (RAG), Gemma via Ollama, ChromaDB, SQLite, and FastAPI. No paid APIs, no cloud LLMs, no API keys required.
+
+✨ Features
+RAG pipeline over college documents (syllabus, regulations, exam rules, calendar, FAQs) with source + page citation.
+LangGraph agent that routes each question to RAG, a SQLite tool, memory, or a direct response.
+5 real tools: search_notice, get_exam_schedule, get_syllabus, get_department_information, get_academic_calendar.
+Conversational memory: remembers student name, department, year, semester across turns, persisted in SQLite.
+Hallucination control: if the answer isn't in the knowledge base, the assistant says so explicitly.
+FastAPI REST backend + a responsive HTML/CSS/JS chat frontend.
+🏗 System Architecture
+                         ┌─────────────────────────┐
+                         │   Frontend (HTML/JS)     │
+                         └────────────┬─────────────┘
+                                      │ REST (JSON)
+                         ┌────────────▼─────────────┐
+                         │   FastAPI (api/routes.py) │
+                         └────────────┬─────────────┘
+                                      │
+                         ┌────────────▼─────────────┐
+                         │   LangGraph Agent Graph   │
+                         │  (agent/graph.py)         │
+                         │                            │
+                         │  load_context              │
+                         │      │                      │
+                         │  classify_intent            │
+                         │   ├─ rag ──► retrieve_rag ──┼──► ChromaDB (rag/)
+                         │   ├─ tool ─► tool_agent ─────┼──► SQLite tools (agent/tools.py)
+                         │   ├─ memory ► update_memory ─┼──► students table
+                         │   └─ direct ► generate_answer│
+                         │                            │
+                         │  generate_answer ──────────┼──► Gemma (Ollama)
+                         └────────────┬─────────────┘
+                                      │
+                         ┌────────────▼─────────────┐
+                         │   SQLite (database/)      │
+                         │   students, chat_*, notices,
+                         │   exam_schedule, subjects,
+                         │   departments, academic_calendar
+                         └───────────────────────────┘
+📦 Module Descriptions
+Module	Purpose
+agent/state.py	Shared AgentState TypedDict passed between graph nodes
+agent/tools.py	LangChain @tool functions querying SQLite
+agent/prompts.py	Router / answer / direct-response prompt templates
+agent/graph.py	The LangGraph StateGraph definition and node logic
+llm/gemma.py	Local Gemma LLM via langchain_ollama.ChatOllama
+rag/loader.py	Extracts (source, page, text) segments from .txt/.pdf
+rag/embeddings.py	HuggingFace Sentence-Transformers embedding model
+rag/ingest.py	Chunks + embeds + stores documents in ChromaDB
+rag/retriever.py	Semantic similarity search over ChromaDB
+database/models.py	SQLAlchemy ORM models (8 tables)
+database/database.py	Engine/session setup
+database/seed.py	Demo data seeding
+memory/memory.py	Profile extraction + persistent chat history + LangGraph checkpointer
+api/routes.py	FastAPI REST endpoints
+api/schemas.py	Pydantic request/response models
+frontend/	Chat UI (HTML/CSS/JS)
+🗄 Database Schema
+students(id, name, department_id→departments, year, semester, created_at)
+chat_sessions(id [uuid], student_id→students, title, created_at)
+chat_messages(id, session_id→chat_sessions, role, content, sources, created_at)
+notices(id, title, content, department_code, posted_on)
+exam_schedule(id, department_code, year, semester, subject_name, exam_date, exam_time, room)
+departments(id, code, name)
+subjects(id, department_id→departments, name, code, year, semester)
+academic_calendar(id, event_name, start_date, end_date, description)
+🚀 Installation Guide (Windows)
+1. Prerequisites
+Python 3.11+
+[Ollama](https://ollama.com/download) installed (you said this is already done ✅)
+2. Pull the Gemma model
+ollama pull gemma2:2b
+Keep Ollama running in the background (it usually runs as a service automatically, or start it manually with ollama serve in a separate terminal).
+
+3. Create a virtual environment
+cd ai_student_support
+python -m venv venv
+venv\Scripts\activate
+4. Install dependencies
+pip install -r requirements.txt
+5. Configure environment
+copy .env.example .env
+(Defaults work out of the box — edit .env only if you changed the Ollama port or model name.)
+
+6. Run the application
+python app.py
+This will:
+
+create the SQLite database and tables,
+seed demo data,
+ingest the demo documents into ChromaDB,
+start the FastAPI server.
+7. Open the app
+Go to: http://localhost:8000/
+
+📡 API Documentation
+Interactive Swagger docs are auto-generated at http://localhost:8000/docs.
+
+Method	Endpoint	Description
+POST	/api/chat	Send a message, get an agent-generated answer + sources
+POST	/api/students	Create a student profile
+GET	/api/students/{id}	Get a student profile
+GET	/api/chat/history/{session_id}	Full persisted chat transcript
+GET	/api/notices	List notices (optional ?department_code=)
+GET	/api/exam-schedule	List exam schedule (optional ?department_code=)
+GET	/api/subjects	List subjects (optional ?department_code=&year=)
+GET	/api/health	Health check
+Example chat request:
+
+POST /api/chat
+{
+  "message": "What is the attendance requirement?",
+  "session_id": null,
+  "student_id": null
+}
+🧪 Testing
+pip install pytest
+pytest tests/ -v
+test_database.py, test_memory.py, test_tools.py, test_rag.py run without Ollama.
+test_api.py covers non-chat endpoints. The /api/chat endpoint requires Ollama + Gemma running locally to test end-to-end (not mocked, per project requirements).
+💬 Sample Queries
+RAG: "What is the attendance requirement?" → pulls from College Regulations, page 1.
+Tool: "When is the CSE semester examination?" → queries exam_schedule table.
+Memory: "I am a CSE student in 3rd year." then "What subjects should I prepare?" → the agent remembers CSE/Year 3 and answers with the relevant syllabus.
+FAQ (RAG): "How do I apply for a bonafide certificate?"
+Direct: "Hello, what can you help me with?"
+🛠 Admin: Uploading Documents to Train the RAG Knowledge Base
+Important: RAG does not retrain the LLM. Uploading a document does not change Qwen/Gemma itself — it embeds the document's text into ChromaDB so the assistant can retrieve and quote it at answer time. This is instant (no GPU/training needed) and is how you "teach" the assistant your real college content.
+
+Using the Admin UI
+With the backend running (python app.py), open http://localhost:8000/static/admin.html (or, if you're serving the frontend separately on port 5500, http://localhost:5500/admin.html).
+Choose a .txt or .pdf file and click Upload & Train.
+PDFs: page numbers are extracted automatically for citations.
+.txt files: for precise page-level citations, format them with markers like:
+[SOURCE: Hostel Rules, PAGE: 1]
+Your content here...
+
+[SOURCE: Hostel Rules, PAGE: 2]
+More content...
+Plain .txt files without markers are treated as a single page.
+The file is saved to data/documents/ and ChromaDB is immediately re-indexed — the assistant can answer from it right away, no restart required.
+Existing documents are listed below the upload form, each with a Delete button to remove outdated content (also triggers re-indexing).
+Using the API directly
+curl -X POST http://localhost:8000/api/admin/documents/upload \
+  -F "file=@my_notice.pdf"
+
+curl http://localhost:8000/api/admin/documents
+
+curl -X DELETE http://localhost:8000/api/admin/documents/my_notice.pdf
+Note on structured data (exam schedules, subjects, notices)
+Highly structured, frequently-changing data (like exact exam dates) is better added to the SQLite tables directly (via database/seed.py or a small script using SQLAlchemy) rather than as RAG text, since the get_exam_schedule / get_syllabus tools query those tables precisely instead of relying on semantic search.
+
+⚠️ Security note
+The admin upload endpoints (/api/admin/*) currently have no authentication — anyone with network access to your server can upload or delete knowledge base documents. This is fine for local/demo use only. Before deploying this publicly, add an admin password or token check to these routes.
+
+⚠️ Limitations
+college_information.txt and anna_university_exam_info.txt are general summaries compiled from public web sources, not official college/university documents. Upload the college's real prospectus, notices, and Anna University's semester PDF timetable via the admin panel for authoritative, current answers.
+The old demo files (syllabus.txt, faq.txt, college_regulations.txt, examination_rules.txt) still reference a fictional college — replace or delete them via the admin panel once you have real documents to upload.
+The intent router and profile extractor use lightweight heuristics/LLM calls; they are not a substitute for a fully supervised NLU pipeline.
+Small local models (e.g. Qwen2.5 3B, Gemma 2B) have lower reasoning quality than large cloud models — expect occasional imperfect routing on ambiguous questions.
+No authentication/authorization layer is implemented (suitable for local/demo use).
+🔮 Future Enhancements
+Add authentication and per-user session isolation.
+Support PDF/Word upload through the UI for admins to expand the knowledge base live.
+Add streaming responses (token-by-token) in the chat UI.
+Add analytics dashboard for most-asked questions.
+Multi-turn tool chaining (e.g., combine notice search + exam schedule in one answer).
+🧯 Troubleshooting
+Problem	Fix
+Connection refused to Ollama	Make sure ollama serve is running and OLLAMA_BASE_URL in .env is correct
+model not found error	Run ollama pull gemma2:2b (or update GEMMA_MODEL in .env to a model you've pulled)
+ChromaDB empty / no RAG answers	Run python -m rag.ingest manually to force re-ingestion
+sqlite3.OperationalError: database is locked	Close any other process/DB browser accessing data/student_support.db
+Frontend shows "offline"	Ensure the FastAPI server is running on port 8000 and not blocked by firewall****
